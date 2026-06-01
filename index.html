@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks Event Schedule</title>
+    <style>
+        body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 1.5rem 0;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+header p {
+    margin: 0.5rem 0 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+#search-section {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+#category-search {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.8rem 1.rem;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    font-size: 1rem;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+    transition: border-color 0.3s ease;
+}
+
+#category-search:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+#schedule h2 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+#schedule h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #3498db;
+    border-radius: 2px;
+}
+
+.schedule-item {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.schedule-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.schedule-item.break {
+    background-color: #ecf0f1;
+    border-left: 5px solid #95a5a6;
+    color: #555;
+}
+
+.schedule-item.transition {
+    background-color: #ecf0f1;
+    border-left: 5px solid #bdc3c7;
+    color: #777;
+    font-style: italic;
+    padding: 0.8rem 1.5rem;
+}
+
+.schedule-item .time {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #3498db;
+    flex-shrink: 0;
+    width: 120px; /* Fixed width for time */
+    margin-right: 1.5rem;
+    text-align: right;
+    padding-right: 1.5rem;
+    border-right: 1px solid #eee;
+}
+
+.schedule-item.break .time,
+.schedule-item.transition .time {
+    color: #555;
+    border-right: none;
+}
+
+.schedule-item .details {
+    flex-grow: 1;
+}
+
+.schedule-item h3 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-size: 1.4rem;
+}
+
+.schedule-item.break h3,
+.schedule-item.transition h3 {
+    color: #555;
+}
+
+.schedule-item .speakers {
+    font-style: italic;
+    color: #7f8c8d;
+    margin-bottom: 0.5rem;
+}
+
+.schedule-item .categories {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.schedule-item .category-tag {
+    display: inline-block;
+    background-color: #3498db;
+    color: white;
+    padding: 0.3em 0.7em;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.schedule-item .description {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 3rem;
+    background-color: #2c3e50;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .schedule-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .schedule-item .time {
+        width: auto;
+        margin-right: 0;
+        margin-bottom: 1rem;
+        text-align: left;
+        border-right: none;
+        padding-right: 0;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+    #schedule h2 {
+        font-size: 1.7rem;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talks 2026</h1>
+        <p>A Day of Innovation and Learning</p>
+    </header>
+
+    <main>
+        <section id="search-section">
+            <input type="text" id="category-search" placeholder="Search by category (e.g., AI, DevOps)">
+        </section>
+
+        <section id="schedule">
+            <h2>Event Schedule</h2>
+            <div id="schedule-list">
+                <!-- Schedule items will be injected here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tech Talks Event. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const scheduleData = [
+    {
+        id: 'talk1',
+        type: 'talk',
+        title: 'The Future of AI in Software Development',
+        speakers: ['Dr. Alice Johnson'],
+        categories: ['AI', 'Software Engineering', 'Future Tech'],
+        duration: 60,
+        description: 'An in-depth look at how artificial intelligence is shaping the landscape of software development, from automated code generation to intelligent debugging systems.'
+    },
+    {
+        id: 'transition1',
+        type: 'transition',
+        title: 'Transition',
+        duration: 10,
+        description: 'Time to move to your next session or grab a coffee.'
+    },
+    {
+        id: 'talk2',
+        type: 'talk',
+        title: 'Mastering Modern JavaScript Frameworks',
+        speakers: ['Bob Williams'],
+        categories: ['JavaScript', 'Frontend', 'Web Development'],
+        duration: 60,
+        description: 'A comprehensive guide to the latest features and best practices in popular JavaScript frameworks like React, Vue, and Angular.'
+    },
+    {
+        id: 'transition2',
+        type: 'transition',
+        title: 'Transition',
+        duration: 10,
+        description: 'Time to move to your next session or grab a coffee.'
+    },
+    {
+        id: 'talk3',
+        type: 'talk',
+        title: 'Cloud Native Architectures with Kubernetes',
+        speakers: ['Charlie Brown'],
+        categories: ['Cloud', 'DevOps', 'Kubernetes'],
+        duration: 60,
+        description: 'Explore the principles of cloud-native development and how Kubernetes can be leveraged for scalable and resilient applications.'
+    },
+    {
+        id: 'lunch',
+        type: 'break',
+        title: 'Lunch Break',
+        duration: 60,
+        description: 'Enjoy a delicious lunch and network with fellow attendees!'
+    },
+    {
+        id: 'transition3',
+        type: 'transition',
+        title: 'Transition',
+        duration: 10,
+        description: 'Time to move to your next session or grab a coffee.'
+    },
+    {
+        id: 'talk4',
+        type: 'talk',
+        title: 'Secure Coding Practices for Web Applications',
+        speakers: ['Diana Miller'],
+        categories: ['Security', 'Web Development', 'Best Practices'],
+        duration: 60,
+        description: 'Learn essential secure coding practices to protect your web applications from common vulnerabilities and attacks.'
+    },
+    {
+        id: 'transition4',
+        type: 'transition',
+        title: 'Transition',
+        duration: 10,
+        description: 'Time to move to your next session or grab a coffee.'
+    },
+    {
+        id: 'talk5',
+        type: 'talk',
+        title: 'Data Engineering: Building Robust Data Pipelines',
+        speakers: ['Eve Davis'],
+        categories: ['Data', 'Big Data', 'Pipelines'],
+        duration: 60,
+        description: 'Discover the art and science of building efficient and fault-tolerant data pipelines for large-scale data processing.'
+    },
+    {
+        id: 'transition5',
+        type: 'transition',
+        title: 'Transition',
+        duration: 10,
+        description: 'Time to move to your next session or grab a coffee.'
+    },
+    {
+        id: 'talk6',
+        type: 'talk',
+        title: 'DevOps Transformation: Culture and Tools',
+        speakers: ['Frank White'],
+        categories: ['DevOps', 'Culture', 'Tools'],
+        duration: 60,
+        description: 'Understand the key cultural shifts and instrumental tools required for a successful DevOps transformation in your organization.'
+    }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+    // scheduleData is injected from scheduleData.js
+
+    const scheduleList = document.getElementById('schedule-list');
+    const categorySearchInput = document.getElementById('category-search');
+
+    // Function to format time
+    const formatTime = (date) => {
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    };
+
+    // Calculate start and end times for each event
+    const calculateScheduleTimes = (data) => {
+        let currentTime = new Date();
+        currentTime.setHours(10, 0, 0, 0); // Start at 10:00 AM
+
+        return data.map(item => {
+            const itemStartTime = new Date(currentTime);
+            currentTime.setMinutes(currentTime.getMinutes() + item.duration);
+            const itemEndTime = new Date(currentTime);
+
+            return {
+                ...item,
+                startTime: itemStartTime,
+                endTime: itemEndTime
+            };
+        });
+    };
+
+    let calculatedSchedule = calculateScheduleTimes(scheduleData);
+
+    // Function to render the schedule
+    const renderSchedule = (events) => {
+        scheduleList.innerHTML = ''; // Clear existing schedule
+
+        events.forEach(item => {
+            const itemElement = document.createElement('div');
+            itemElement.classList.add('schedule-item');
+            if (item.type === 'break') {
+                itemElement.classList.add('break');
+            } else if (item.type === 'transition') {
+                itemElement.classList.add('transition');
+            }
+
+            let detailsHtml = '';
+            if (item.type === 'talk') {
+                const speakersHtml = item.speakers.length > 0 ? `<p class="speakers">${item.speakers.join(' & ')}</p>` : '';
+                const categoriesHtml = item.categories.map(cat => `<span class="category-tag">${cat}</span>`).join('');
+                detailsHtml = `
+                    <h3>${item.title}</h3>
+                    ${speakersHtml}
+                    <div class="categories">${categoriesHtml}</div>
+                    <p class="description">${item.description}</p>
+                `;
+            } else {
+                detailsHtml = `
+                    <h3>${item.title}</h3>
+                    <p class="description">${item.description}</p>
+                `;
+            }
+
+            itemElement.innerHTML = `
+                <div class="time">
+                    ${formatTime(item.startTime)} - ${formatTime(item.endTime)}
+                </div>
+                <div class="details">
+                    ${detailsHtml}
+                </div>
+            `;
+            scheduleList.appendChild(itemElement);
+        });
+    };
+
+    // Initial render
+    renderSchedule(calculatedSchedule);
+
+    // Search functionality
+    categorySearchInput.addEventListener('input', (event) => {
+        const searchTerm = event.target.value.toLowerCase().trim();
+        if (searchTerm === '') {
+            renderSchedule(calculatedSchedule); // Show all if search is empty
+            return;
+        }
+
+        const filteredSchedule = calculatedSchedule.filter(item => {
+            if (item.type === 'talk' && item.categories) {
+                return item.categories.some(category => category.toLowerCase().includes(searchTerm));
+            }
+            return false; // Don't filter breaks or transitions by category
+        });
+
+        // If no talks match, but there are breaks/transitions, show them.
+        // Otherwise, show an empty schedule with a message.
+        if (filteredSchedule.length === 0 && searchTerm !== '') {
+            scheduleList.innerHTML = '<p style="text-align: center; color: #777;">No talks found matching this category.</p>';
+        } else {
+            renderSchedule(filteredSchedule);
+        }
+    });
+});
+        
+    </script>
+</body>
+</html>
